@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Walentynki 🥺👉👈</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  text-align:center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(45deg,#ff9a9e,#fad0c4);
+}
+
+h1{
+  margin-top:80px;
+  font-size:40px;
+}
+
+button{
+  font-size:22px;
+  padding:12px 25px;
+  margin:20px;
+  cursor:pointer;
+  border:none;
+  border-radius:10px;
+}
+
+#yes{
+  background:#4CAF50;
+  color:white;
+}
+
+#no{
+  position:absolute;
+  background:#ff4d4d;
+  color:white;
+}
+
+#msg{
+  font-size:28px;
+  margin-top:30px;
+}
+
+/* grafika */
+#imgBox{
+  display:none;
+  margin-top:20px;
+}
+
+#imgBox img{
+  max-width:300px;
+  border-radius:15px;
+  box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+/* serduszka */
+.heart{
+  position:absolute;
+  color:red;
+  font-size:20px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  from{transform:translateY(-10vh);}
+  to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Ola,czy zostaniesz moją Walentynką? ❤️</h1>
+
+<button id="yes" onclick="tak()">TAK 😍</button>
+<button id="no">NIE 🖕</button>
+
+<div id="msg"></div>
+
+<div id="imgBox">
+  <!-- TU możesz wstawić własny obraz -->
+  <img src="Baki.jpg">
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const texts = [
+"Nie ma tak łatwo 😏",
+"Spróbuj jeszcze raz 🙃",
+"No weź no 🥺",
+"Nie bądź taka 😅",
+];
+
+// uciekający przycisk
+noBtn.addEventListener("mouseover", ()=>{
+  const x=Math.random()*(window.innerWidth-100);
+  const y=Math.random()*(window.innerHeight-50);
+  noBtn.style.left=x+"px";
+  noBtn.style.top=y+"px";
+
+  document.getElementById("msg").innerHTML =
+    texts[Math.floor(Math.random()*texts.length)];
+});
+
+// klik TAK — pokazuje obraz
+function tak(){
+  document.getElementById("msg").innerHTML =
+    "🥰🥰🥰Wiedziałem🥰🥰🥰";
+
+  document.getElementById("imgBox").style.display="block";
+}
+
+// spadające serca
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(2+Math.random()*3)+"s";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),5000);
+},300);
+</script>
+
+</body>
+</html>
